@@ -9,7 +9,7 @@ Okan Buruk karakterini Fenerbahçe taraftarlarından kaçır. Yıldızları topl
 - Yıldız 10 puan, futbol topu 30 puan ve dört saniye koruma kazandırır. Bir taraftarı taklayla geçtiğinde 25 puan alırsın.
 - Rekor ve ses tercihi yalnızca tarayıcıda saklanır.
 
-Oyun bağımsız bir kurgu ve taraftar parodisidir. Okan Buruk karakteri sağlanan fotoğraflardan esinlenerek tasarlanmıştır. Rakip teknik direktör kurgusaldır. Kulüplerle resmî bağlantısı yoktur.
+Oyun bağımsız bir kurgu ve taraftar parodisidir. Okan Buruk ve José Mourinho karakterleri sağlanan fotoğraflardan uyarlanmıştır. Kulüplerle resmî bağlantısı yoktur.
 
 ## Çalıştırma
 

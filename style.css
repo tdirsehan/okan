@@ -13,9 +13,10 @@ button{cursor:pointer;font:inherit;font-weight:800;color:inherit;border:none;tou
 button:focus-visible{outline:3px solid white;outline-offset:6px}
 button:active{transform:scale(.96)}
 nav button,#skip{border:1px solid #d9e9ff59;border-radius:50%;background:#041534ce;box-shadow:inset 0 1px #ffffff29,0 3px 10px #0002;display:grid;place-items:center;width:43px;height:43px}
+[data-screen=home] .mark span{display:none}
 nav button:hover{background:#184282}
 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#picture{background:url(derbi.webp) top center/100% auto no-repeat;width:min(114vw,151vh);aspect-ratio:2;height:auto;inset:auto;top:49%;left:50%;transform:translate(-50%,-50%);mask-image:linear-gradient(#0000,#000 13%,#000 76%,#0000);transition:width .25s ease}
+#picture{background:url(derbi.webp?v=2) top center/100% auto no-repeat;width:min(114vw,151vh);aspect-ratio:2;height:auto;inset:auto;top:49%;left:50%;transform:translate(-50%,-50%);mask-image:linear-gradient(#0000,#000 13%,#000 76%,#0000),linear-gradient(90deg,transparent,#000 10% 90%,transparent);mask-composite:intersect;transition:width .25s ease}
 #home{background:linear-gradient(180deg,#06132a80 0%,transparent 30%,#030b1a99 70%,#040b20 98%)}
 #home:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#03081f 0%,#040b2199 17%,transparent 40%),radial-gradient(ellipse at center,transparent 50%,#010f3685)}
 h1,h2,#message,.action{font-family:Impact,"Arial Black","Helvetica Neue",Arial,sans-serif;font-style:italic;font-weight:1000}
@@ -27,7 +28,7 @@ h1 span{color:var(--yellow);text-shadow:0 .07em #e25710,0 .12em #0a1734,0 .15em 
 .action:hover{filter:brightness(1.1)}.action i{border-left:.78em solid currentColor;border-block:.51em solid transparent;transform:skew(-8deg)}
 .action:disabled{cursor:progress;font-size:17px}
 #skip{position:absolute;z-index:4;bottom:6%;right:5%;width:90px;display:flex;justify-content:center;border-radius:32px;gap:8px}
-[data-screen=intro] #picture{width:min(132vw,196vh);mask-image:none}
+[data-screen=intro] #picture{width:min(118vw,196vh);mask-image:linear-gradient(90deg,transparent,#000 7% 93%,transparent)}
 [data-screen=intro] h1,[data-screen=intro] #mainActions,[data-screen=intro] header{display:none}
 #picture.pinch{background-position:bottom center;animation:bump .32s ease-out}
 @keyframes bump{0%{transform:translate(-51%,-51%) scale(1.07)}40%{transform:translate(-49%,-50%) scale(1.04)}}
@@ -49,7 +50,7 @@ dialog .action{width:100%;min-width:0;font-size:21px;height:56px;margin-top:25px
 .sub{background:transparent;width:100%;padding:22px 0 0;color:#cfdefa}
 #results{text-align:center}#summary{margin:12px 0 0}#total{font-size:34px;color:var(--yellow);font-weight:900}#portrait canvas{width:clamp(70px,16vh,130px)}
 @media(max-aspect-ratio:1/1){
-#picture{width:137vw;top:48%}
+#picture{width:121vw;top:48%}
 h1{top:14%;text-align:center;font-size:min(18vw,9.7vh);white-space:normal;line-height:.92}
 h1 span{display:block}
 #mainActions{bottom:11%}

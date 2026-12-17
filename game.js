@@ -65,7 +65,7 @@ function begin(){
   level();
 }
 function menu(){
-  $('modal').close();change('home');setScreen('home');$('picture').ariaLabel='Okan Buruk ve rakip teknik direktör karşı karşıya.';$('picture').classList.remove('pinch');
+  $('modal').close();change('home');setScreen('home');$('picture').ariaLabel='Okan Buruk ve José Mourinho karşı karşıya.';$('picture').classList.remove('pinch');
 }
 function dialog(kind){
   const playing=kind==='pause',info=kind==='info';prior=state;change('pause');
@@ -404,7 +404,7 @@ function tick(now){
   if(state==='intro'){
     if(age>.72&&!$('picture').classList.contains('pinch')){
       $('picture').classList.add('pinch');note(760,140,.19,.3,'triangle');note(190,780,.21,.24,'sine',.1);sample('tepki',.46);
-      $('picture').ariaLabel='Lacivertli hoca Okan Buruk’un burnunu sıkıyor.';
+      $('picture').ariaLabel='José Mourinho, Okan Buruk’un burnunu sıkıyor.';
     }
     if(age>2.14)begin();return
   }
@@ -419,7 +419,7 @@ function tick(now){
   render(dt);
 }
 window.addEventListener('resize',fit);
-art.src='oyuncular.webp';opening.src='derbi.webp';
+art.src='oyuncular.webp';opening.src='derbi.webp?v=2';
 Promise.all([art.decode(),opening.decode()]).then(()=>{
   rects.forEach(([x,y,w,h],i)=>{
     const img=frames[i];img.width=w;img.height=h;
