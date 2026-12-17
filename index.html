@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080f25">
+<title>Derbi Kaçışı · Okan Buruk</title>
+<meta name="description" content="Sarı-lacivertli taraftarlardan takla atarak kaç ve sahadaki yıldızları topla.">
+<link rel="icon" href="logo.svg">
+<link rel="preload" href="derbi.webp" as="image">
+<link rel="preload" href="oyuncular.webp" as="image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="game" data-screen="home">
+<div id="stadium"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<header>
+<div class="mark"><img src="logo.svg" alt=""><span>DERBİ <b>KAÇIŞI</b></span></div>
+<div id="best"><svg viewBox="0 0 24 24"><path d="M7 4h10v6a5 5 0 0 1-10 0ZM7 6H3q0 6 5 6m9-6h4q0 6-5 6m-4 3v4m-4 1h8"/></svg>REKOR <strong id="record">0</strong></div>
+<nav>
+<button id="mute" aria-label="Sesi kapat"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="waves" d="M16 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></button>
+<button id="info" aria-label="Nasıl oynanır?"><svg viewBox="0 0 24 24"><path d="M8 8a4 4 0 1 1 6 3.5q-2 1-2 3M12 18.5v.2" stroke-width="3"/></svg></button>
+<button id="pause" aria-label="Duraklat" hidden><svg viewBox="0 0 24 24"><path d="M8 6v12m8-12v12" stroke-width="4"/></svg></button>
+</nav>
+</header>
+<section id="home">
+<div id="picture" role="img" aria-label="Okan Buruk ve kurgusal rakibi saha kenarında karşı karşıya."></div>
+<h1>DERBİ <span>KAÇIŞI</span></h1>
+<div id="mainActions">
+<button class="action" id="start" disabled><i></i><span>YÜKLENİYOR</span></button>
+<p>Okan Buruk’la takla at, yıldızları topla!</p>
+</div>
+<button id="skip" hidden>Geç <span>»</span></button>
+</section>
+<section id="arena" hidden>
+<div class="hud">
+<div class="hearts" id="life" aria-label="3 can"></div>
+<div class="number"><small>PUAN</small><b id="score">0</b></div>
+<div class="number"><small>TUR</small><b id="round">1</b></div>
+<div class="number"><small>HIZ</small><b id="pace">1×</b></div>
+<div id="collect"><span>★</span><b id="stars">0/0</b></div>
+</div>
+<div id="pitch">
+<canvas id="field" tabindex="0" aria-label="Labirent. Bir yere dokunarak o yöne takla at. Yön tuşlarını da kullanabilirsin."></canvas>
+<div id="message" aria-live="polite"></div>
+<div id="shield" hidden><div></div></div>
+</div>
+<div id="tip">Gitmek istediğin yere dokun ve takla at.</div>
+</section>
+<dialog id="modal">
+<div id="how" hidden>
+<h2>Nasıl oynanır?</h2>
+<p>Okan Buruk’u yönet. Fenerbahçe taraftarlarına yakalanmadan bütün yıldızları topla.</p>
+<p>Gitmek istediğin yere dokun. Hoca takla atıp oraya doğru koşar. Havada taraftarların üzerinden geçebilirsin.</p>
+<p>Futbol topu 4 saniyelik koruma sağlar. Her turda yeni bir labirent açılır. Zaman geçtikçe takipçiler hızlanır.</p>
+<p>Klavyede yön tuşlarını veya WASD’yi kullan. Boşlukla takla at, P ile duraklat.</p>
+</div>
+<div id="results" hidden><div id="portrait"></div><h2 id="headline"></h2>
+<p id="summary"></p><div id="total"></div></div>
+<button class="action" id="continue"></button>
+<button class="sub" id="return">Ana menü</button>
+</dialog>
+</main>
+<script src="game.js"></script>
+</body>
+</html>
