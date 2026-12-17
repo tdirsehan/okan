@@ -137,7 +137,7 @@ function level(){
     const n=at(x,y);if(!balls.has(n)&&n!==hero.n)stars.add(n)
   }
   total=stars.size;fit();drawPitch();hud();$('message').textContent='TUR '+round;
-  $('tip').textContent='Gitmek istediğin yere dokun ve takla at.';
+  $('tip').textContent='Yön tuşlarına bas veya sahaya dokun.';
   field.focus({preventScroll:true});note(610,650);note(910,930,.17,.14,'sine',.14);
 }
 function pace(){return 1+Math.min(.9,elapsed*.0035+(round-1)*.09)}
@@ -172,6 +172,35 @@ function go(n){
   }
   goal=n;direction=0;dodge();
 }
+function steer(key){
+  if(key){
+    route=[];goal=-1;
+    if(hero.n-hero.to===key)reverse();
+    direction=hero.to-hero.n===key?0:key;
+  }
+  dodge();
+}
+const arrows=[...$('pad').querySelectorAll('button')];
+function drive(code){
+  if(state!=='play')return;
+  const key={ArrowLeft:-1,ArrowRight:1,ArrowUp:-w,ArrowDown:w}[code];
+  freeze=0;$('message').textContent='';audioStart();
+  steer(key);
+  const btn=arrows.find(b=>b.dataset.dir===code);
+  if(btn){
+    clearTimeout(btn.timer);btn.classList.add('flash');
+    btn.timer=setTimeout(()=>btn.classList.remove('flash'),140);
+  }
+}
+for(const btn of arrows){
+  btn.addEventListener('pointerdown',e=>{
+    if(e.button!==0)return;
+    e.preventDefault();drive(btn.dataset.dir);
+  });
+  // Keyboard and assistive clicks have no preceding pointer press.
+  btn.addEventListener('click',e=>{if(e.detail===0)drive(btn.dataset.dir)});
+  btn.addEventListener('contextmenu',e=>e.preventDefault());
+}
 field.addEventListener('pointerdown',e=>{
   if(e.button!==0||state!=='play')return;
   e.preventDefault();audioStart();freeze=0;$('message').textContent='';go(coords(e));
@@ -183,12 +212,9 @@ window.addEventListener('keydown',e=>{
   if(state==='intro'&&['Escape','Enter',' '].includes(e.key)){begin();return}
   if(state!=='play')return;
   if(e.code==='KeyP'||e.key==='Escape'){dialog('pause');return}
-  const key={ArrowLeft:-1,ArrowRight:1,ArrowUp:-w,ArrowDown:w,KeyA:-1,KeyD:1,KeyW:-w,KeyS:w}[e.code];
-  if(!key&&e.code!=='Space')return;
-  e.preventDefault();if(e.repeat)return;
-  freeze=0;$('message').textContent='';audioStart();
-  if(key){direction=key;route=[];goal=-1;if(hero.n-hero.to===key)reverse()}
-  dodge();
+  const code={KeyA:'ArrowLeft',KeyD:'ArrowRight',KeyW:'ArrowUp',KeyS:'ArrowDown'}[e.code]||e.code;
+  if(code!=='Space'&&!arrows.some(b=>b.dataset.dir===code))return;
+  e.preventDefault();if(!e.repeat)drive(code);
 });
 function nextPlayer(p){
   const choices=graph[p.n],straight=p.n+(p.n-p.prev);
@@ -256,7 +282,7 @@ function step(dt){
   }
   $('pace').textContent=mult.toFixed(2).replace('.',',')+'×';
   $('shield').hidden=shield<=0;$('shield').firstChild.style.width=shield*25+'%';
-  $('tip').textContent=shield>0?'Koruma · '+Math.ceil(shield)+' sn':levelTime>6?'Topu kap, 4 saniye korun.':'Gitmek istediğin yere dokun ve takla at.';
+  $('tip').textContent=shield>0?'Koruma · '+Math.ceil(shield)+' sn':levelTime>6?'Topu kap, 4 saniye korun.':'Yön tuşlarına bas veya sahaya dokun.';
 }
 
 function fit(){
@@ -264,9 +290,15 @@ function fit(){
   bits.width=innerWidth*dpi;bits.height=innerHeight*dpi;fx.setTransform(dpi,0,0,dpi,0,0);
   $('pitch').style.setProperty('--ratio',(w+1)/(h+1));
 
-  const width=innerWidth>innerHeight&&innerHeight<=500?
-    Math.min(innerHeight*.96*(w+1)/(h+1),innerWidth*.65):
-    Math.min(innerWidth*.98,(innerHeight*.84-$('game').querySelector('header').offsetHeight-24)*(w+1)/(h+1));
+  if($('arena').hidden)return;
+  const arena=$('arena'),pad=$('pad'),hudBox=arena.querySelector('.hud');
+  const css=getComputedStyle(arena);
+  const side=getComputedStyle(pad).position==='absolute';
+  const inline=[hudBox,$('tip'),pad].filter(el=>el.offsetHeight&&getComputedStyle(el).position!=='absolute');
+  const space=arena.clientHeight-parseFloat(css.paddingBottom)-inline.reduce((sum,el)=>sum+el.offsetHeight+parseFloat(css.rowGap),0);
+  let span=arena.clientWidth;
+  if(side&&arena.offsetLeft===0)span=2*pad.getBoundingClientRect().left-innerWidth-20;
+  const width=Math.min(span*.99,(space-4)*(w+1)/(h+1));
   $('pitch').style.width=Math.max(100,width)+'px';
   unit=Math.max(22,Math.round(width*dpi/(w+1)));
   field.width=back.width=unit*(w+1);field.height=back.height=unit*(h+1);

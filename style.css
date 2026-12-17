@@ -71,3 +71,27 @@ header{pointer-events:none}nav button{pointer-events:auto}
 }
 @media(max-width:360px){.hearts{gap:1px}.hearts svg{width:14px}.number small{font-size:10px}#collect span{font-size:17px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Yön tuşları */
+#arena{gap:clamp(5px,1.05dvh,12px);padding-bottom:10px}
+#pad{--key:clamp(46px,7dvh,68px);display:grid;grid-template-columns:repeat(3,calc(var(--key) * 1.22));grid-template-rows:repeat(2,var(--key));gap:8px;flex:none;pointer-events:auto;touch-action:none;-webkit-touch-callout:none}
+#pad button{display:grid;place-items:center;border:1.5px solid #85b7f4;border-radius:16px;color:#fff;background:linear-gradient(#284f89,#112952);box-shadow:inset 0 2px #fff2,0 4px #050e24,0 5px 0 #5276a8,0 8px 16px #01041a88;touch-action:none;padding:0}
+#pad button:first-child{grid-column:2}
+#pad button:nth-child(2){grid-column:1}
+#pad svg{width:60%;height:60%;stroke-width:3.2;pointer-events:none;filter:drop-shadow(0 2px 1px #001a3c66)}
+#pad button:active,#pad button.flash{color:#081a38;background:linear-gradient(#ffeb81,#ffbf1f);border-color:#fffad3;box-shadow:0 2px #b76d15;transform:translateY(3px)}
+@media (max-aspect-ratio:1/1) and (max-height:760px){
+  #tip{display:none}
+  #pad{grid-template-columns:repeat(4,min(19vw,72px));grid-template-rows:clamp(48px,8dvh,60px)}
+  #pad button:first-child{grid-column:2;grid-row:1}
+  #pad button:nth-child(2){grid-row:1}
+}
+@media (min-aspect-ratio: 4/3), (max-height:500px) and (orientation:landscape){
+  #pad{position:absolute;right:max(2vw,env(safe-area-inset-right));bottom:10%;--key:clamp(44px,min(5.6vw,8.5dvh),72px);grid-template-columns:repeat(3,var(--key));gap:clamp(5px,.7vw,10px)}
+  #arena{padding-bottom:0}
+}
+@media (max-height:500px) and (orientation:landscape){
+  #arena{left:max(18vw,env(safe-area-inset-left));right:calc(max(2vw,env(safe-area-inset-right)) + 3 * clamp(44px,min(5.6vw,8.5dvh),72px) + 2 * clamp(5px,.7vw,10px) + 8px)}
+  .hud{left:calc(1vw - max(18vw,env(safe-area-inset-left)));width:16vw}
+  #pad{right:calc(-3 * var(--key) - 2 * clamp(5px,.7vw,10px) - 8px);bottom:12%}
+}

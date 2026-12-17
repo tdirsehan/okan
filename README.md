@@ -5,7 +5,7 @@
 Okan Buruk karakterini Fenerbahçe taraftarlarından kaçır. Yıldızları topla ve bir sonraki tura geç. Üç canın var. Oyun süresi ve tur sayısıyla hız artar.
 
 - Sahada bir noktaya tıkla veya dokun. Hoca takla atarak hedefe koşar. Hedefe varınca koşmaya devam eder.
-- Yön tuşları veya WASD ile yön ver. Boşluk tuşuyla takla at. P ile duraklat.
+- Ekrandaki oklarla, klavye yön tuşlarıyla veya WASD ile yön ver. Her basışta takla atarsın. Dönüş ilk uygun sapakta gerçekleşir. Ters yönle hemen geri dönebilirsin. Boşluk tuşuyla takla at. P ile duraklat.
 - Yıldız 10 puan, futbol topu 30 puan ve dört saniye koruma kazandırır. Bir taraftarı taklayla geçtiğinde 25 puan alırsın.
 - Rekor ve ses tercihi yalnızca tarayıcıda saklanır.
 

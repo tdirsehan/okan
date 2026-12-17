@@ -9,7 +9,7 @@
 <link rel="icon" href="logo.svg">
 <link rel="preload" href="derbi.webp?v=2" as="image">
 <link rel="preload" href="oyuncular.webp" as="image">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <main id="game" data-screen="home">
@@ -46,13 +46,19 @@
 <div id="message" aria-live="polite"></div>
 <div id="shield" hidden><div></div></div>
 </div>
-<div id="tip">Gitmek istediğin yere dokun ve takla at.</div>
+<div id="tip">Yön tuşlarına bas veya sahaya dokun.</div>
+<div id="pad" role="group" aria-label="Yön tuşları">
+<button data-dir="ArrowUp" aria-label="Yukarı"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-8 8 8-8 8 8"/></svg></button>
+<button data-dir="ArrowLeft" aria-label="Sol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m8-8-8 8 8 8"/></svg></button>
+<button data-dir="ArrowDown" aria-label="Aşağı"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-8-8 8 8 8-8"/></svg></button>
+<button data-dir="ArrowRight" aria-label="Sağ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-8-8 8 8-8 8"/></svg></button>
+</div>
 </section>
 <dialog id="modal">
 <div id="how" hidden>
 <h2>Nasıl oynanır?</h2>
 <p>Okan Buruk’u yönet. Fenerbahçe taraftarlarına yakalanmadan bütün yıldızları topla.</p>
-<p>Gitmek istediğin yere dokun. Hoca takla atıp oraya doğru koşar. Havada taraftarların üzerinden geçebilirsin.</p>
+<p>Yön tuşuna basınca Okan takla atar ve ilk uygun sapaktan döner. Ters yöne basarsan hemen geri döner. Sahaya dokunarak da hedef seçebilirsin.</p>
 <p>Futbol topu 4 saniyelik koruma sağlar. Her turda yeni bir labirent açılır. Zaman geçtikçe takipçiler hızlanır.</p>
 <p>Klavyede yön tuşlarını veya WASD’yi kullan. Boşlukla takla at, P ile duraklat.</p>
 </div>
@@ -62,6 +68,6 @@
 <button class="sub" id="return">Ana menü</button>
 </dialog>
 </main>
-<script src="game.js?v=2"></script>
+<script src="game.js?v=3"></script>
 </body>
 </html>
